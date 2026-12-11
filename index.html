@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marco Sanchez portfolio</title>
+<meta name="claude:search" content="A personal data science portfolio page with a dark blue header band, a drawing of a detector waveform, and cards for each project. Visitors read project summaries, key results and tools, and follow links to live sites and code. Also known as a resume site or GitHub Pages portfolio.">
+<meta name="description" content="Marco Sanchez, data analyst with a B.S. in Data Science from UC San Diego. Projects in Python, machine learning, statistics and data visualization.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f8,#070f26);--panel:light-dark(#fff,#0f1d42);--ink:light-dark(#111a2e,#e8ecf6);--soft:light-dark(#4a5570,#a9b4cf);
+--band:#0b1f4b;--bandink:#fff;--accent:#e0115f;--accent2:light-dark(#e0115f,#ff4d8d);--line:light-dark(#dde1ea,#22305a);--chip:light-dark(#eef1f7,#17275a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav{background:var(--band);color:var(--bandink);padding-block:14px}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+nav b{font-family:"Red Hat Display",sans-serif;font-size:18px}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;opacity:.85;padding:10px 0;display:inline-block}nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+header{background:var(--band);color:var(--bandink);padding-top:8px}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+header h1{font-size:clamp(36px,5vw,52px);margin-bottom:12px}
+.role{font-size:18px;color:#cfd8ef;margin:0 0 18px}
+.intro{max-width:34em;color:#e6ebf7;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;text-decoration:none;font-weight:500;border:2px solid #fff}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid #ffb3cc;outline-offset:2px}
+.wave{width:100%;height:auto;display:block}
+.wave text{font:500 14px "Red Hat Text",sans-serif;fill:#cfd8ef}
+.wave .hl{fill:#ff8fb5}
+section h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
+.lede{color:var(--soft);margin:0 0 28px;max-width:40em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.card h3{font-size:22px}
+.tag{font-size:14px;color:var(--soft);margin:0}
+.fig{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.fig strong{font:700 clamp(30px,3.6vw,40px)/1 "Red Hat Display",sans-serif;color:var(--accent2)}
+.fig span{color:var(--soft);font-size:15px}
+.card p{margin:0}
+.card ul{margin:0;padding-left:20px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0!important;margin:0}
+.chips li{background:var(--chip);border-radius:4px;padding:3px 9px;font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:auto;padding-top:4px}
+.links a{color:var(--accent2);font-weight:500;padding:10px 0}
+.rows{display:grid;gap:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) auto;gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row h3{font-size:19px}
+.row p{margin:0;color:var(--soft)}
+.row .links{margin:0;padding:0}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.skills h3{font-size:18px;margin-bottom:10px}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.edu .card h3{font-size:20px}
+footer{background:var(--band);color:var(--bandink)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+footer h2{font-size:clamp(26px,3vw,36px)}
+footer p{margin:6px 0 0;color:#cfd8ef}
+@media(max-width:820px){header .wrap{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.btn,.links a{transition:opacity .15s}}
+</style>
+</head>
+<body>
+<nav class="band" style="padding-block:14px"><div class="wrap"><b>Marco Sanchez</b><ul><li><a href="#projects">Projects</a></li><li><a href="#more">More work</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+
+<header class="band" style="padding-top:12px"><div class="wrap">
+<div>
+<h1>Marco Sanchez</h1>
+<p class="role">Data analyst · B.S. Data Science, UC San Diego · San Diego, CA</p>
+<p class="intro">I take messy real-world data and turn it into clear answers: cleaning and joining datasets, testing hypotheses, building and checking models, and making charts people can explore.</p>
+<div class="btns"><a class="btn main" href="#projects">See my projects</a><a class="btn" href="https://github.com/msanch023">GitHub</a><a class="btn" href="https://www.linkedin.com/in/marco-sanchez-70aa62253/">LinkedIn</a></div>
+</div>
+<svg class="wave" viewBox="0 0 600 340" role="img" aria-label="Drawing of a detector waveform with its rising edge highlighted, from my capstone project">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0115f" stop-opacity=".45"/><stop offset="1" stop-color="#e0115f" stop-opacity="0"/></linearGradient></defs>
+<g stroke="#2b4685" stroke-width="1">
+<line x1="40" y1="60" x2="580" y2="60"/><line x1="40" y1="120" x2="580" y2="120"/><line x1="40" y1="180" x2="580" y2="180"/><line x1="40" y1="240" x2="580" y2="240"/>
+</g>
+<line x1="40" y1="290" x2="580" y2="290" stroke="#7d8fbf" stroke-width="2"/>
+<path d="M200 286 C232 284 250 230 268 160 C282 105 296 74 318 70 L318 290 L200 290 Z" fill="url(#g)"/>
+<path d="M40 288 C90 286 150 290 200 286 C232 284 250 230 268 160 C282 105 296 74 318 70 C350 68 380 82 420 96 C470 112 520 124 580 132" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<path d="M200 286 C232 284 250 230 268 160 C282 105 296 74 318 70" fill="none" stroke="#e0115f" stroke-width="6" stroke-linecap="round"/>
+<circle cx="236" cy="262" r="6" fill="#ff8fb5"/><circle cx="268" cy="160" r="6" fill="#ff8fb5"/><circle cx="318" cy="70" r="7" fill="#fff"/>
+<text x="330" y="62">Peak</text>
+<text class="hl" x="104" y="196">Rising edge</text>
+<line x1="186" y1="200" x2="246" y2="214" stroke="#ff8fb5" stroke-width="1.5"/>
+<text x="430" y="160">Tail</text>
+<text x="40" y="320">Detector waveform, Majorana Demonstrator data</text>
+</svg>
+</div></header>
+
+<section id="projects" class="band"><div class="wrap">
+<h2>Featured projects</h2>
+<p class="lede">Each project links to its write-up and code on GitHub.</p>
+<div class="grid">
+
+<article class="card">
+<h3>League of Legends win prediction</h3>
+<p class="tag">Machine learning · DSC 80, UC San Diego</p>
+<div class="fig"><strong>90%</strong><span>accuracy for the final model, up from 70% for a 2 feature baseline</span></div>
+<p>Predicted whether a professional team won a game from 8 in-game stats, using about 150,000 rows of 2022 match data. Tuned a Random Forest with GridSearchCV, then ran a permutation test to check whether the model's precision was fair to both sides of the map.</p>
+<ul class="chips"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>Plotly</li></ul>
+<div class="links"><a href="https://msanch023.github.io/lolprediction/">Read the report</a><a href="https://github.com/msanch023/lolprediction">Code</a></div>
+</article>
+
+<article class="card">
+<h3>Does a winning top laner win games?</h3>
+<p class="tag">Statistics and exploratory analysis · DSC 80, UC San Diego</p>
+<div class="fig"><strong>21,000</strong><span>top lane rows cleaned from 149,401 rows and 56 columns</span></div>
+<p>Cleaned professional match data, explored it with interactive charts, ran permutation tests to study missing values, and used a chi-squared test to show that a top lane gold lead at 15 minutes is linked to winning.</p>
+<ul class="chips"><li>Python</li><li>pandas</li><li>Hypothesis testing</li><li>Plotly</li></ul>
+<div class="links"><a href="https://msanch023.github.io/lolanalysis/">Read the report</a><a href="https://github.com/msanch023/lolanalysis">Code</a></div>
+</article>
+
+<article class="card">
+<h3>Majorana Neutrino Hunt</h3>
+<p class="tag">Team capstone, 7 members · UC San Diego Data Science</p>
+<div class="fig"><strong>7</strong><span>person team turning public neutrino experiment data into model features</span></div>
+<p>Our team built features from detector waveforms and trained classification models to sort detector events. My part:</p>
+<ul>
+<li>Wrote the rising edge asymmetry feature.</li>
+<li>Built the CatBoost and SVM classification models and their charts.</li>
+<li>Wrote the script that combines every model's predictions on the final dataset.</li>
+<li>Formatted the methods and parameters pages of the project website, with labeled figures.</li>
+</ul>
+<ul class="chips"><li>Python</li><li>CatBoost</li><li>scikit-learn</li><li>NumPy</li><li>SciPy</li></ul>
+<div class="links"><a href="https://junismyname.github.io/MajoranaNeutrinoHunt-Website/">Project site</a><a href="https://github.com/matthewsegovia/MajoranaNeutrinoHunt">Team code</a><a href="https://github.com/msanch023/Q1ProjectCode">My feature code</a></div>
+</article>
+
+<article class="card">
+<h3>World energy consumption map</h3>
+<p class="tag">Data visualization · solo project</p>
+<div class="fig"><strong>1980 to 2020</strong><span>energy use by country and source, on one interactive map</span></div>
+<p>Joined Our World in Data energy figures to country shapes with GeoPandas, fixed gaps such as the USSR before 1985, and scaled colors by z-score so smaller countries still show change. A year slider and click tooltips break use down by energy type.</p>
+<ul class="chips"><li>Python</li><li>GeoPandas</li><li>D3.js</li><li>JavaScript</li></ul>
+<div class="links"><a href="https://msanch023.github.io/energyconsumption/">Open the map</a><a href="https://github.com/msanch023/energyconsumption">Code</a></div>
+</article>
+
+</div></div></section>
+
+<section id="more" class="band" style="padding-top:0"><div class="wrap">
+<h2>More work</h2>
+<div class="rows">
+<div class="row"><h3>Gene expression models</h3><p>Team project testing whether epigenetic data improves gene expression models. I wrote the scripts that filter SNPs and compare model R² across bins.</p><div class="links"><a href="https://github.com/msampath25/dsc_190_final">Code</a></div></div>
+<div class="row"><h3>EEG speller experiment</h3><p>Team brain-computer interface project. I wrote the EEG signal filtering, feature extraction and model training (SVM, gradient boosting, neural network), plus data collection tools.</p><div class="links"><a href="https://github.com/moonish1211/reworded">Code</a></div></div>
+<div class="row"><h3>NBA stats sorting visualizer</h3><p>Animated Selection, Insertion and Merge Sort on 2020 NBA player stats with D3.js.</p><div class="links"><a href="https://msanch023.github.io/bball_stat_sorting/">Live site</a><a href="https://github.com/msanch023/bball_stat_sorting">Code</a></div></div>
+<div class="row"><h3>NBA points line checker</h3><p>Flask API that scrapes current scoring stats and estimates each player's points for the next game.</p><div class="links"><a href="https://github.com/msanch023/linechecker">Code</a></div></div>
+</div>
+</div></section>
+
+<section id="skills" class="band" style="padding-top:0"><div class="wrap">
+<h2>Skills</h2>
+<div class="skills">
+<div class="card"><h3>Analysis and modeling</h3><ul class="chips"><li>Python</li><li>pandas</li><li>NumPy</li><li>SciPy</li><li>scikit-learn</li><li>Hypothesis testing</li></ul></div>
+<div class="card"><h3>Data and reporting</h3><ul class="chips"><li>SQL</li><li>Excel</li><li>Tableau</li><li>Power BI</li></ul></div>
+<div class="card"><h3>Visualization and web</h3><ul class="chips"><li>Plotly</li><li>Matplotlib</li><li>D3.js</li><li>GeoPandas</li><li>HTML and CSS</li></ul></div>
+<div class="card"><h3>Tools</h3><ul class="chips"><li>Git and GitHub</li><li>Jupyter</li><li>Bash</li><li>Flask</li></ul></div>
+</div>
+<h2 style="margin-top:48px;margin-bottom:20px">Education</h2>
+<div class="edu">
+<div class="card"><h3>B.S. Data Science</h3><p class="tag">University of California San Diego · 2025</p></div>
+<div class="card"><h3>A.A. Math and Sciences</h3><p class="tag">MiraCosta College · 2022</p></div>
+</div>
+</div></section>
+
+<footer id="contact" class="band"><div class="wrap">
+<div><h2>Let's talk</h2><p>I'm looking for data analyst and data specialist roles in San Diego, Irvine or remote.</p></div>
+<div class="btns"><a class="btn main" href="https://www.linkedin.com/in/marco-sanchez-70aa62253/">Message me on LinkedIn</a><a class="btn" href="https://github.com/msanch023">GitHub</a></div>
+</div></footer>
+</body>
+</html>
